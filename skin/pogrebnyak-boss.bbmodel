@@ -1,0 +1,585 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "modded_entity",
+    "box_uv": false,
+    "profile": "Minecraft: Java Edition"
+  },
+  "name": "Погребняк — босс-файт",
+  "model_identifier": "pogrebnyak_boss",
+  "visible_box": [
+    2,
+    2,
+    2
+  ],
+  "variable_placeholders": "",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "Head",
+      "from": [
+        -4,
+        24,
+        -4
+      ],
+      "to": [
+        4,
+        32,
+        4
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "65d61d78-5967-4f3e-af52-62fdf48ebd11",
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            32,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 0,
+          "texture": 0
+        },
+        "west": {
+          "uv": 8,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            24,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Hair_and_glasses_outer_layer",
+      "from": [
+        -4.25,
+        23.75,
+        -4.25
+      ],
+      "to": [
+        4.25,
+        32.25,
+        4.25
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "adcc9d2f-6639-4a21-86a6-3975528ca9f9",
+      "faces": {
+        "north": {
+          "uv": [
+            40,
+            8,
+            48,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            56,
+            8,
+            64,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 32,
+          "texture": 0
+        },
+        "west": {
+          "uv": 8,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            0,
+            48,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            0,
+            56,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Hoodie_and_shirt",
+      "from": [
+        -4,
+        12,
+        -2
+      ],
+      "to": [
+        4,
+        24,
+        2
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "3f73ea71-7c72-43e3-a3ee-75b47516fb18",
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            20,
+            28,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            20,
+            40,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 16,
+          "texture": 0
+        },
+        "west": {
+          "uv": 20,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            16,
+            28,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28,
+            16,
+            36,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right_arm",
+      "from": [
+        -7,
+        12,
+        -2
+      ],
+      "to": [
+        -4,
+        24,
+        2
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "b7d0aa2c-20ea-4fe6-9532-6cc16b486efc",
+      "faces": {
+        "north": {
+          "uv": [
+            44,
+            20,
+            48,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            56,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 40,
+          "texture": 0
+        },
+        "west": {
+          "uv": 20,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            16,
+            48,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            16,
+            52,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left_arm",
+      "from": [
+        4,
+        12,
+        -2
+      ],
+      "to": [
+        7,
+        24,
+        2
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "b949ef7d-0269-42c2-9d79-a396cd7a61fe",
+      "faces": {
+        "north": {
+          "uv": [
+            36,
+            52,
+            40,
+            64
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            44,
+            52,
+            48,
+            64
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 32,
+          "texture": 0
+        },
+        "west": {
+          "uv": 52,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            48,
+            40,
+            52
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            40,
+            48,
+            44,
+            52
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right_leg",
+      "from": [
+        -4,
+        0,
+        -2
+      ],
+      "to": [
+        0,
+        12,
+        2
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "31568ca5-3655-4c0e-8bcf-427028d16b96",
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            20,
+            8,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            20,
+            16,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 0,
+          "texture": 0
+        },
+        "west": {
+          "uv": 20,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            16,
+            8,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8,
+            16,
+            12,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left_leg",
+      "from": [
+        0,
+        0,
+        -2
+      ],
+      "to": [
+        4,
+        12,
+        2
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "3257f0d1-dc5c-4fe2-9511-81fc80640a06",
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            52,
+            24,
+            64
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28,
+            52,
+            32,
+            64
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 16,
+          "texture": 0
+        },
+        "west": {
+          "uv": 52,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            48,
+            24,
+            52
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            48,
+            28,
+            52
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Hood_collar",
+      "from": [
+        -4.2,
+        22,
+        -2.2
+      ],
+      "to": [
+        4.2,
+        24.4,
+        2.2
+      ],
+      "autouv": 0,
+      "inflate": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "e721fd9b-b404-4aae-924f-76a5bec87702",
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            20,
+            28,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            20,
+            40,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": 16,
+          "texture": 0
+        },
+        "west": {
+          "uv": 20,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            16,
+            28,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28,
+            16,
+            36,
+            18
+          ],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "outliner": [
+    "65d61d78-5967-4f3e-af52-62fdf48ebd11",
+    "adcc9d2f-6639-4a21-86a6-3975528ca9f9",
+    "3f73ea71-7c72-43e3-a3ee-75b47516fb18",
+    "b7d0aa2c-20ea-4fe6-9532-6cc16b486efc",
+    "b949ef7d-0269-42c2-9d79-a396cd7a61fe",
+    "31568ca5-3655-4c0e-8bcf-427028d16b96",
+    "3257f0d1-dc5c-4fe2-9511-81fc80640a06",
+    "e721fd9b-b404-4aae-924f-76a5bec87702"
+  ],
+  "textures": [
+    {
+      "path": "pogrebnyak-boss-skin.png",
+      "name": "pogrebnyak-boss-skin.png",
+      "folder": "",
+      "namespace": "pogrebnyak",
+      "id": "0",
+      "particle": true,
+      "render_mode": "normal",
+      "visible": true,
+      "mode": "bitmap",
+      "saved": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADzElEQVR4nO2aX0hTURzHf/d2RUsz86KtZU0st4UplTR1gbQkCB/SB82gSCkCkXxJoV6ioFcVQogKIouESsHoIXrJyEBLiAYiOc3h/DOn4pzDSvBhcbbubXdud5v33N39uZ+H3XN+58/u97d7fuec3UNAEMo0Khe6KjLTwWZ3csqQ7VbtKd72JTc6CRBAoUr5gK98xGJtEtI/FUqlQOJ9bWKQlpKkRde19Y0xf3ahUNEs/h/T6CMtJWnHkMnSgNJlGlUXYxfdATZpxQMjOphtq5DhVI60+EhAhlox0FBICAcopI8D0jlAEcfiEQQzzwfC8WfDfc3YnsQKRzaUZ64CafXODJks7eE0LtOoWvjaBysng32Bdh/NimVg8qgs1qGCVUArvYKSE/BreYljn/o55bafuXIbYhmqOX8ADp5u81s42d8KT62Poaq5Gu7tqoOi4uNue1X/TU/emg7B2iP4yjsnykFKiK8dzbwx4OVzHVw7cglyrgPcaXzhtnnnL1weFnQDQvcKojsAkXsol/PYM8MB5YUitQPIUMSn0lnutNE4B92P3rjTyMY4JpahQqmEfnH0a1fXnHTnUTr2pXsgfA2GikrOkBgf5+xCYW7GzPvIKtR63iG1vrbKe0MO6yinf6VGz/t/gNU02BSxzVA8QkKCQ0KCQ+Srizljls7MhmX74qaKgexO5xonvzuDhhXHMpSXlkNN3Vm3rffVexj4MoDnhtO9l9+uHpfTXstXf8FmIkKeBegwxSO7rwOQeETXszboL62HT/Nm6LJ8hjyNDqJ6CNBbEO/PztBQ71kGK5NT2TQOtIXHALsDaMziEVcbL7Lp2dkZdngIZWzkO+CEFEM8EvrkYTebz8nZz8aGaIMUQzwS2nH//zYZpaNRvN9pUIh4BCN09IcZYgEK9yzAUHA4D4yAH+WBPDZtnZ7E5wBahFjgC444UKIrYtN9uBxAYxaPhPoOAVxB8G7pNnZ73tcruDugUncmw/rGKqArYmnRxhb+nluBrGzFpkbe9QOtBH2HQLQGQcrXoFZrQXfUM86GjWZYcTjC6tBb6IR9AaIdAneHezX613zl86bB87i/U0ZGRkZGRkZGRkZGRkZGRtr/AwwCzxeo9bXc9oM9oh6hISHBISHBISHBIYR2gPt8QbgEe/8f0SeA3sL7BakhQ43mwYjEm6WIOcBQUen6+OEdEe/iAzogUcRjiQGxLF6UaTCWxGMNgnE1CxjCDIKxHAsIHAshIeInxr9x7mHhbbuLef+PTqnvOddCSH5cng+h5wukhsLdodDzBZHmLwZFDL/cTpKwAAAAAElFTkSuQmCC"
+    }
+  ],
+  "animations": [],
+  "groups": []
+}

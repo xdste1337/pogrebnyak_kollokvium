@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "pogrebnyak",
+  "version": "${version}",
+  "name": "Погребняк: внезапный коллоквиум",
+  "description": "Преподаватель появляется с вопросом из коллоквиума. Успей ответить за 30 секунд!",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ru.pogrebnyak.colloquium.PogrebnyakMod"
+    ],
+    "client": [
+      "ru.pogrebnyak.colloquium.PogrebnyakClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
