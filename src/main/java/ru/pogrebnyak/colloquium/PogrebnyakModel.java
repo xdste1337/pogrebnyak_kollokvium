@@ -23,6 +23,7 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
     private final ModelPart head;
     private final ModelPart hat;
     private final ModelPart headDetails;
+    private final ModelPart eyeGlow;
     private final ModelPart glowingEyes;
     private final ModelPart body;
     private final ModelPart bodyDetails;
@@ -41,6 +42,7 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         head = root.getChild("head");
         hat = head.getChild("hat");
         headDetails = head.getChild("appearance_head");
+        eyeGlow = head.getChild("eye_glow");
         glowingEyes = head.getChild("glowing_eyes");
         body = root.getChild("body");
         bodyDetails = body.getChild("appearance_body");
@@ -56,6 +58,7 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         leftLegDetails = leftLeg.getChild("appearance_leg");
         // Extra geometry uses its own palette, so it cannot distort the normal skin UV layout.
         headDetails.visible = false;
+        eyeGlow.visible = false;
         bodyDetails.visible = false;
         rightArmDetails.visible = false;
         leftArmDetails.visible = false;
@@ -73,15 +76,18 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         head.addChild("hat", ModelPartBuilder.create()
                 .uv(32, 0).cuboid(-4, -8, -4, 8, 8, 8, new Dilation(0.25f)), ModelTransform.NONE);
         head.addChild("appearance_head", createHeadDetails(), ModelTransform.NONE);
+        head.addChild("eye_glow", ModelPartBuilder.create()
+                .uv(0, 8).cuboid(-3.5f, -5.5f, -4.42f, 3.5f, 3.0f, 0.04f)
+                .uv(8, 8).cuboid(0.0f, -5.5f, -4.42f, 3.5f, 3.0f, 0.04f), ModelTransform.NONE);
         head.addChild("glowing_eyes", ModelPartBuilder.create()
-                .uv(0, 0).cuboid(-3.0f, -5.0f, -4.3f, 3.0f, 2.0f, 0.08f)
-                .uv(4, 0).cuboid(0.0f, -5.0f, -4.3f, 3.0f, 2.0f, 0.08f), ModelTransform.NONE);
+                .uv(0, 0).cuboid(-3.0f, -5.0f, -4.46f, 3.0f, 2.0f, 0.08f)
+                .uv(4, 0).cuboid(0.0f, -5.0f, -4.46f, 3.0f, 2.0f, 0.08f), ModelTransform.NONE);
 
         ModelPartData body = root.addChild("body", ModelPartBuilder.create()
                 .uv(16, 16).cuboid(-4, 0, -2, 8, 12, 4), ModelTransform.NONE);
         ModelPartData bodyDetails = body.addChild("appearance_body", createBodyDetails(), ModelTransform.NONE);
         bodyDetails.addChild("tie_knot", ModelPartBuilder.create()
-                .uv(40, 16).cuboid(-0.65f, 0.35f, -2.45f, 1.3f, 1.0f, 0.55f), ModelTransform.NONE);
+                .uv(40, 40).cuboid(-0.65f, 0.35f, -2.45f, 1.3f, 1.0f, 0.55f), ModelTransform.NONE);
         // The red tie is part of the original atlas and is only shown during the exam fight.
         body.addChild("tie", ModelPartBuilder.create()
                 .uv(23, 21).cuboid(-1, 1, -2.3f, 2, 10, 0.5f), ModelTransform.NONE);
@@ -138,7 +144,6 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         return ModelPartBuilder.create()
                 // A hood at the back and raised front panels make the coat read as a hoodie over a shirt.
                 .uv(0, 16).cuboid(-3.72f, -2.32f, 1.35f, 7.44f, 4.64f, 1.47f, new Dilation(0.12f))
-                .uv(32, 16).cuboid(-4.05f, 0.1f, -2.12f, 8.1f, 11.8f, 4.24f, new Dilation(0.05f))
                 // Shirt collar, light drawstrings, lapels and the tie knot use their own clean palette.
                 .uv(16, 16).cuboid(-1.5f, 0.15f, -2.42f, 3.0f, 1.5f, 0.3f)
                 .uv(24, 16).cuboid(-1.45f, 1.0f, -2.38f, 0.18f, 3.4f, 0.15f)
@@ -168,6 +173,7 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
     }
 
     public void renderGlowingEyes(MatrixStack matrices, VertexConsumer vertices, int light, int overlay) {
+        renderAttached(head, eyeGlow, matrices, vertices, light, overlay);
         renderAttached(head, glowingEyes, matrices, vertices, light, overlay);
     }
 
