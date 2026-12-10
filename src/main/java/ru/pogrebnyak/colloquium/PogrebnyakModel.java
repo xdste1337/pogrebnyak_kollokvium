@@ -158,7 +158,7 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
                           float headYaw, float headPitch) {
         head.yaw = headYaw * MathHelper.RADIANS_PER_DEGREE;
         head.pitch = headPitch * MathHelper.RADIANS_PER_DEGREE;
-        tie.visible = entity.isInvulnerable();
+tie.visible = entity.isBossFight();
         rightArm.pitch = MathHelper.cos(limbAngle * 0.6662f + MathHelper.PI) * 2.0f * limbDistance * 0.5f;
         leftArm.pitch = MathHelper.cos(limbAngle * 0.6662f) * 2.0f * limbDistance * 0.5f;
         rightLeg.pitch = MathHelper.cos(limbAngle * 0.6662f) * 1.4f * limbDistance;

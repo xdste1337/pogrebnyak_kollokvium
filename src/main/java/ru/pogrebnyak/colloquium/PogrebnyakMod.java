@@ -282,6 +282,7 @@ public class PogrebnyakMod implements ModInitializer {
             boss.setCustomNameVisible(true);
             boss.setAiDisabled(true);
             boss.setInvulnerable(true);
+            boss.setBossFight(true);
             world.spawnEntity(boss);
         }
         // Shuffle once so the four-round exam has no duplicate questions.

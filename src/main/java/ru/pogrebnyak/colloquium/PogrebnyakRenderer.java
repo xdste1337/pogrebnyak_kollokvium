@@ -16,7 +16,7 @@ public class PogrebnyakRenderer extends MobEntityRenderer<PogrebnyakEntity, Pogr
 
     @Override
     public Identifier getTexture(PogrebnyakEntity entity) {
-        // The re-examination boss is invulnerable; use that synced flag to select its alternate skin.
-        return entity.isInvulnerable() ? BOSS_TEXTURE : TEXTURE;
+        // The tracked boss-phase flag is sent to clients and selects the alternate skin.
+return entity.isBossFight() ? BOSS_TEXTURE : TEXTURE;
     }
 }

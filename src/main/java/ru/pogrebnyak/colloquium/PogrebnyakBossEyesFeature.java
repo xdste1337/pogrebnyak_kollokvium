@@ -22,7 +22,7 @@ public class PogrebnyakBossEyesFeature extends FeatureRenderer<PogrebnyakEntity,
     public void render(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light,
                        PogrebnyakEntity entity, float limbAngle, float limbDistance, float tickDelta,
                        float animationProgress, float headYaw, float headPitch) {
-        if (!entity.isInvulnerable()) return;
+if (!entity.isBossFight()) return;
 
         VertexConsumer vertices = vertexConsumers.getBuffer(RenderLayer.getEntityTranslucent(TEXTURE));
         // The separate texture is full-bright, so the boss's purple eyes stay obvious at night.

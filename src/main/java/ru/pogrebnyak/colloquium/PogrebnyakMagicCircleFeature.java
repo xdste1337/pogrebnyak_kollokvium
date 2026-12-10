@@ -28,7 +28,7 @@ public class PogrebnyakMagicCircleFeature extends FeatureRenderer<PogrebnyakEnti
                        PogrebnyakEntity entity, float limbAngle, float limbDistance, float tickDelta,
                        float animationProgress, float headYaw, float headPitch) {
         // The circle is reserved for the invulnerable exam-boss instance.
-        if (!entity.isInvulnerable()) return;
+if (!entity.isBossFight()) return;
 
         matrices.push();
         // Position the halo behind the head; slow rotation keeps the runes visibly animated.

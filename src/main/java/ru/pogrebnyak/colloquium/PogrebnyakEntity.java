@@ -1,14 +1,35 @@
 package ru.pogrebnyak.colloquium;
 
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.mob.PathAwareEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 
 public class PogrebnyakEntity extends PathAwareEntity {
+    // Invulnerability is server-side; this tracked flag tells every client to render the boss form.
+    private static final TrackedData<Boolean> BOSS_FIGHT =
+            DataTracker.registerData(PogrebnyakEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+
     public PogrebnyakEntity(EntityType<? extends PathAwareEntity> entityType, World world) {
         super(entityType, world);
+    }
+
+    @Override
+    protected void initDataTracker(DataTracker.Builder builder) {
+        super.initDataTracker(builder);
+        builder.add(BOSS_FIGHT, false);
+    }
+
+    public boolean isBossFight() {
+        return getDataTracker().get(BOSS_FIGHT);
+    }
+
+    public void setBossFight(boolean bossFight) {
+        getDataTracker().set(BOSS_FIGHT, bossFight);
     }
 
     @Override
@@ -19,8 +40,8 @@ public class PogrebnyakEntity extends PathAwareEntity {
     @Override
     public void tick() {
         super.tick();
-        // Invulnerable instances are the exam boss; regular teachers have no aura.
-        if (!isInvulnerable() || !(getWorld() instanceof ServerWorld serverWorld)) return;
+        // Only the boss receives an aura; this is server-side but the flag is synced to clients too.
+        if (!isBossFight() || !(getWorld() instanceof ServerWorld serverWorld)) return;
 
         double yaw = Math.toRadians(getYaw());
         double sideX = Math.cos(yaw);
