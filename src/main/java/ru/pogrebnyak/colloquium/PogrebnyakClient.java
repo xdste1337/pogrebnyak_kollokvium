@@ -9,6 +9,7 @@ public class PogrebnyakClient implements ClientModInitializer {
     public void onInitializeClient() {
         // Client-only registration: dedicated servers must not load rendering classes.
         EntityModelLayerRegistry.registerModelLayer(PogrebnyakModel.LAYER, PogrebnyakModel::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(PogrebnyakModel.MAGIC_CIRCLE_LAYER, PogrebnyakModel::getMagicCircleModelData);
         EntityRendererRegistry.register(PogrebnyakMod.POGREBNYAK, PogrebnyakRenderer::new);
     }
 }

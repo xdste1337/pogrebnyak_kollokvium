@@ -6,12 +6,13 @@
 
 - `src/main/java/ru/pogrebnyak/colloquium/PogrebnyakMod.java` — команды, таймеры, появление учителя, проверка ответов, босс-файт и конфиг сервера.
 - `PogrebnyakEntity.java` — сама сущность и серверные эффекты босса.
-- `PogrebnyakModel.java` — кубическая геометрия персонажа и привязка частей модели к текстуре.
-- `PogrebnyakRenderer.java` — выбор обычной или босс-текстуры.
+- `PogrebnyakModel.java` — кубическая геометрия персонажа, костюмные детали и слои модели.
+- `PogrebnyakRenderer.java` — выбор обычной или босс-текстуры и подключение визуальных слоёв.
+- `PogrebnyakMagicCircleFeature.java` — вращающийся полупрозрачный круг за головой во время пересдачи.
 - `PogrebnyakClient.java` — клиентская регистрация модели и рендера.
 - `src/main/resources/data/pogrebnyak/questions/questions.json` — все вопросы, примерные ответы и ключевые группы.
-- `src/main/resources/assets/pogrebnyak/textures/entity/` — текстуры, которые использует игра.
-- `skin/*.bbmodel` и `skin/*.png` — редактируемые проекты Blockbench и исходные текстуры.
+- `src/main/resources/assets/pogrebnyak/textures/entity/` — текстуры персонажей и круга, которые использует игра.
+- `skin/*.bbmodel` и `skin/*.png` — редактируемые проекты Blockbench и исходные текстуры, включая круг.
 
 ## Как добавить или поправить вопрос
 

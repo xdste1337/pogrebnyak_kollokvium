@@ -16,6 +16,8 @@ import net.minecraft.util.math.MathHelper;
 public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
     public static final net.minecraft.client.render.entity.model.EntityModelLayer LAYER =
             new net.minecraft.client.render.entity.model.EntityModelLayer(Identifier.of("pogrebnyak", "teacher"), "main");
+    public static final net.minecraft.client.render.entity.model.EntityModelLayer MAGIC_CIRCLE_LAYER =
+            new net.minecraft.client.render.entity.model.EntityModelLayer(Identifier.of("pogrebnyak", "magic_circle"), "main");
 
     private final ModelPart head;
     private final ModelPart hat;
@@ -48,6 +50,17 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
 
         ModelPartData body = root.addChild("body", ModelPartBuilder.create()
                 .uv(16, 16).cuboid(-4, 0, -2, 8, 12, 4), ModelTransform.NONE);
+        // A slightly raised jacket shell gives the boss costume a clearer silhouette.
+        // It is inserted before the tie so the tie remains visible above the coat.
+        body.addChild("jacket", ModelPartBuilder.create()
+                .uv(16, 32).cuboid(-4, 0, -2, 8, 12, 4, new Dilation(0.12f)), ModelTransform.NONE);
+        // Raised collar and lapels add depth to the suit instead of relying only on pixels.
+        body.addChild("collar", ModelPartBuilder.create()
+                .uv(16, 16).cuboid(-1.5f, 0.15f, -2.42f, 3, 1.5f, 0.3f), ModelTransform.NONE);
+        body.addChild("left_lapel", ModelPartBuilder.create()
+                .uv(16, 32).cuboid(-3.2f, 1.1f, -2.37f, 1.8f, 4.7f, 0.2f), ModelTransform.NONE);
+        body.addChild("right_lapel", ModelPartBuilder.create()
+                .uv(20, 32).cuboid(1.4f, 1.1f, -2.37f, 1.8f, 4.7f, 0.2f), ModelTransform.NONE);
         // The red tie exists only in the boss texture, so it is hidden for ordinary questions.
         body.addChild("tie", ModelPartBuilder.create()
                 .uv(23, 21).cuboid(-1, 1, -2.3f, 2, 10, 0.5f), ModelTransform.NONE);
@@ -65,6 +78,14 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
                 .uv(16, 48).cuboid(-2, 0, -2, 4, 12, 4)
                 .uv(0, 48).cuboid(-2, 0, -2, 4, 12, 4, new Dilation(0.25f)), ModelTransform.pivot(2, 12, 0));
         return TexturedModelData.of(data, 64, 64);
+    }
+
+    /** Separate flat model part so the boss can use a translucent, full-bright rune texture. */
+    public static TexturedModelData getMagicCircleModelData() {
+        ModelData data = new ModelData();
+        data.getRoot().addChild("circle", ModelPartBuilder.create()
+                .uv(0, 0).cuboid(-16, -16, 0, 32, 32, 0.05f), ModelTransform.NONE);
+        return TexturedModelData.of(data, 32, 32);
     }
 
     @Override
