@@ -31,8 +31,9 @@ public class PogrebnyakMagicCircleFeature extends FeatureRenderer<PogrebnyakEnti
 if (!entity.isBossFight()) return;
 
         matrices.push();
-        // Position the halo behind the head; slow rotation keeps the runes visibly animated.
-        matrices.translate(0.0, 1.76, 0.30);
+        // Anchor it to the head transform; this avoids treating the model pivot as the entity's feet.
+        getContextModel().applyHeadTransform(matrices);
+        matrices.translate(0.0, -0.25, 0.32);
         matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees((entity.age + tickDelta) * 0.32f));
         matrices.scale(0.75f, 0.75f, 0.75f);
 
