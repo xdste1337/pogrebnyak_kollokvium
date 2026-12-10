@@ -27,11 +27,11 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
     private final ModelPart glowingEyes;
     private final ModelPart body;
     private final ModelPart bodyDetails;
+    private final ModelPart hoodDetail;
+    private final ModelPart drawstrings;
     private final ModelPart tieKnot;
     private final ModelPart rightArm;
-    private final ModelPart rightArmDetails;
     private final ModelPart leftArm;
-    private final ModelPart leftArmDetails;
     private final ModelPart rightLeg;
     private final ModelPart rightLegDetails;
     private final ModelPart leftLeg;
@@ -46,12 +46,12 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         glowingEyes = head.getChild("glowing_eyes");
         body = root.getChild("body");
         bodyDetails = body.getChild("appearance_body");
+        hoodDetail = bodyDetails.getChild("hood");
+        drawstrings = bodyDetails.getChild("drawstrings");
         tieKnot = bodyDetails.getChild("tie_knot");
         tie = body.getChild("tie");
         rightArm = root.getChild("right_arm");
-        rightArmDetails = rightArm.getChild("appearance_arm");
         leftArm = root.getChild("left_arm");
-        leftArmDetails = leftArm.getChild("appearance_arm");
         rightLeg = root.getChild("right_leg");
         rightLegDetails = rightLeg.getChild("appearance_leg");
         leftLeg = root.getChild("left_leg");
@@ -60,8 +60,6 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         headDetails.visible = false;
         eyeGlow.visible = false;
         bodyDetails.visible = false;
-        rightArmDetails.visible = false;
-        leftArmDetails.visible = false;
         rightLegDetails.visible = false;
         leftLegDetails.visible = false;
         glowingEyes.visible = false;
@@ -86,6 +84,11 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         ModelPartData body = root.addChild("body", ModelPartBuilder.create()
                 .uv(16, 16).cuboid(-4, 0, -2, 8, 12, 4), ModelTransform.NONE);
         ModelPartData bodyDetails = body.addChild("appearance_body", createBodyDetails(), ModelTransform.NONE);
+        bodyDetails.addChild("hood", ModelPartBuilder.create()
+                .uv(0, 16).cuboid(-3.72f, -2.32f, 1.35f, 7.44f, 4.64f, 1.47f, new Dilation(0.12f)), ModelTransform.NONE);
+        bodyDetails.addChild("drawstrings", ModelPartBuilder.create()
+                .uv(24, 16).cuboid(-1.45f, 1.0f, -2.38f, 0.18f, 3.4f, 0.15f)
+                .uv(24, 16).cuboid(1.27f, 1.0f, -2.38f, 0.18f, 3.4f, 0.15f), ModelTransform.NONE);
         bodyDetails.addChild("tie_knot", ModelPartBuilder.create()
                 .uv(40, 40).cuboid(-0.65f, 0.35f, -2.45f, 1.3f, 1.0f, 0.55f), ModelTransform.NONE);
         // The red tie is part of the original atlas and is only shown during the exam fight.
@@ -95,11 +98,9 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
         ModelPartData rightArm = root.addChild("right_arm", ModelPartBuilder.create()
                 .uv(40, 16).cuboid(-2, -2, -2, 4, 12, 4)
                 .uv(40, 32).cuboid(-2, -2, -2, 4, 12, 4, new Dilation(0.25f)), ModelTransform.pivot(-5, 2, 0));
-        rightArm.addChild("appearance_arm", createSleeveDetails(), ModelTransform.NONE);
         ModelPartData leftArm = root.addChild("left_arm", ModelPartBuilder.create()
                 .uv(32, 48).cuboid(-2, -2, -2, 4, 12, 4)
                 .uv(48, 48).cuboid(-2, -2, -2, 4, 12, 4, new Dilation(0.25f)), ModelTransform.pivot(5, 2, 0));
-        leftArm.addChild("appearance_arm", createSleeveDetails(), ModelTransform.NONE);
         ModelPartData rightLeg = root.addChild("right_leg", ModelPartBuilder.create()
                 .uv(0, 16).cuboid(-2, 0, -2, 4, 12, 4)
                 .uv(0, 32).cuboid(-2, 0, -2, 4, 12, 4, new Dilation(0.25f)), ModelTransform.pivot(-2, 12, 0));
@@ -142,19 +143,10 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
 
     private static ModelPartBuilder createBodyDetails() {
         return ModelPartBuilder.create()
-                // A hood at the back and raised front panels make the coat read as a hoodie over a shirt.
-                .uv(0, 16).cuboid(-3.72f, -2.32f, 1.35f, 7.44f, 4.64f, 1.47f, new Dilation(0.12f))
                 // Shirt collar, light drawstrings, lapels and the tie knot use their own clean palette.
                 .uv(16, 16).cuboid(-1.5f, 0.15f, -2.42f, 3.0f, 1.5f, 0.3f)
-                .uv(24, 16).cuboid(-1.45f, 1.0f, -2.38f, 0.18f, 3.4f, 0.15f)
-                .uv(24, 16).cuboid(1.27f, 1.0f, -2.38f, 0.18f, 3.4f, 0.15f)
                 .uv(32, 16).cuboid(-3.2f, 1.1f, -2.4f, 1.8f, 4.7f, 0.2f)
                 .uv(32, 16).cuboid(1.4f, 1.1f, -2.4f, 1.8f, 4.7f, 0.2f);
-    }
-
-    private static ModelPartBuilder createSleeveDetails() {
-        return ModelPartBuilder.create()
-                .uv(0, 16).cuboid(-2.05f, 8.5f, -2.05f, 4.1f, 1.0f, 4.1f, new Dilation(0.04f));
     }
 
     private static ModelPartBuilder createTrouserDetails(boolean left) {
@@ -180,11 +172,11 @@ public class PogrebnyakModel extends EntityModel<PogrebnyakEntity> {
     /** Renders extra shapes with a separate palette to keep the 64x64 skin atlas undisturbed. */
     public void renderAppearance(MatrixStack matrices, VertexConsumer vertices, int light, int overlay, boolean boss) {
         renderAttached(head, headDetails, matrices, vertices, light, overlay);
+        hoodDetail.visible = !boss;
+        drawstrings.visible = !boss;
         renderAttached(body, bodyDetails, matrices, vertices, light, overlay);
         // Draw the knot over the red tie only for the re-examination boss.
         tieKnot.visible = boss;
-        renderAttached(rightArm, rightArmDetails, matrices, vertices, light, overlay);
-        renderAttached(leftArm, leftArmDetails, matrices, vertices, light, overlay);
         renderAttached(rightLeg, rightLegDetails, matrices, vertices, light, overlay);
         renderAttached(leftLeg, leftLegDetails, matrices, vertices, light, overlay);
     }

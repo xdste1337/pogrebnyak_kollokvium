@@ -57,7 +57,7 @@ public class PogrebnyakMod implements ModInitializer {
                     .trackedUpdateRate(2)
                     .build()
     );
-    private static final long TIME_LIMIT_TICKS = 30L * 20L; // Minecraft runs at 20 ticks per second.
+    private static final long TIME_LIMIT_TICKS = 60L * 20L; // Minecraft runs at 20 ticks per second.
     private static final int ARRIVAL_BLINDNESS_TICKS = 3 * 20;
     private static final int DEFAULT_MIN_INTERVAL_MINUTES = 20;
     private static final int DEFAULT_MAX_INTERVAL_MINUTES = 30;
@@ -174,7 +174,10 @@ public class PogrebnyakMod implements ModInitializer {
         ServerMessageEvents.CHAT_MESSAGE.register((message, player, params) -> handleAnswer(player, message.getContent().getString()));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             Encounter encounter = active.remove(handler.player.getUuid());
-            if (encounter != null) clearBossBar(encounter, handler.player);
+            if (encounter != null) {
+                discardTeacher(encounter.teacher);
+                clearBossBar(encounter, handler.player);
+            }
         });
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
             if (!pogrebnyakEntities.remove(entity.getUuid())) return;
@@ -203,7 +206,7 @@ public class PogrebnyakMod implements ModInitializer {
                 if (e.reexamination) {
                     it.remove();
                     playBossDeparture(player.getWorld(), e.x, e.y, e.z);
-                    if (e.teacher != null) e.teacher.remove(Entity.RemovalReason.DISCARDED);
+                    discardTeacher(e.teacher);
                     clearBossBar(e, player);
                     player.removeStatusEffect(StatusEffects.BLINDNESS);
                     player.kill();
@@ -211,7 +214,7 @@ public class PogrebnyakMod implements ModInitializer {
                 } else {
                     player.networkHandler.disconnect(Text.literal("Погребняк не дождался ответа. Пересдача — в следующий раз."));
                     it.remove();
-                    if (e.teacher != null) e.teacher.remove(Entity.RemovalReason.DISCARDED);
+                    discardTeacher(e.teacher);
                 }
             } else if (left == 20L * 10L || left == 20L * 5L) {
                 player.sendMessage(Text.literal("§cПогребняк: осталось " + (left / 20) + " сек.!"), false);
@@ -255,7 +258,7 @@ public class PogrebnyakMod implements ModInitializer {
         active.put(player.getUuid(), new Encounter(q, now + TIME_LIMIT_TICKS, teacher, player.getX(), player.getY(), player.getZ(), false, List.of(), 0, null));
         player.sendMessage(Text.literal("§6§lПогребняк появился! §fВопрос: §e" + q.text), false);
         playBossArrival(player.getWorld(), player.getX(), player.getY(), player.getZ());
-        player.sendMessage(Text.literal("§7Ответь сообщением в чат. На ответ 30 секунд."), false);
+        player.sendMessage(Text.literal("§7Ответь сообщением в чат. На ответ 1 минута."), false);
         nextEncounterAt = now + nextDelayTicks();
     }
 
@@ -265,7 +268,7 @@ public class PogrebnyakMod implements ModInitializer {
         player.sendMessage(Text.literal("§4Вы разгневали Погребняка! §cОн ждёт вас на пересдаче."), false);
         Encounter previous = active.remove(player.getUuid());
         if (previous != null) {
-            if (previous.teacher != null) previous.teacher.remove(Entity.RemovalReason.DISCARDED);
+            discardTeacher(previous.teacher);
             clearBossBar(previous, player);
             player.removeStatusEffect(StatusEffects.BLINDNESS);
         }
@@ -299,7 +302,7 @@ public class PogrebnyakMod implements ModInitializer {
         encounter.bossBar.setPercent(1.0f);
         playBossArrival(world, player.getX(), player.getY(), player.getZ());
         player.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, ARRIVAL_BLINDNESS_TICKS, 0, false, false, true));
-        player.sendMessage(Text.literal("§4§lПогребняк: §cЧетыре вопроса. Ответь на каждый за 30 секунд — иначе незачёт!"), false);
+        player.sendMessage(Text.literal("§4§lПогребняк: §cЧетыре вопроса. Ответь на каждый за 1 минуту — иначе незачёт!"), false);
         player.sendMessage(Text.literal("§eВопрос 1/" + exam.size() + ": §f" + exam.get(0).text), false);
     }
 
@@ -363,7 +366,7 @@ public class PogrebnyakMod implements ModInitializer {
         // Easter egg: denominator 100 means one successful roll in one hundred.
         if (normalize(raw).equals("яндекс сервера в опасности") && RANDOM.nextInt(escapeChanceDenominator) == 0) {
             active.remove(player.getUuid());
-            if (e.teacher != null) e.teacher.remove(Entity.RemovalReason.DISCARDED);
+            discardTeacher(e.teacher);
             player.removeStatusEffect(StatusEffects.BLINDNESS);
             if (e.reexamination) {
                 e.bossBar.setPercent(0.0f);
@@ -390,7 +393,7 @@ public class PogrebnyakMod implements ModInitializer {
             return;
         }
         active.remove(player.getUuid());
-        if (e.teacher != null) e.teacher.remove(Entity.RemovalReason.DISCARDED);
+        discardTeacher(e.teacher);
         player.removeStatusEffect(StatusEffects.BLINDNESS);
         if (e.reexamination) {
             e.bossBar.setPercent(0.0f);
@@ -452,6 +455,12 @@ public class PogrebnyakMod implements ModInitializer {
 
     private static void clearBossBar(Encounter encounter, ServerPlayerEntity player) {
         if (encounter.bossBar != null) encounter.bossBar.removePlayer(player);
+    }
+
+    private void discardTeacher(PogrebnyakEntity teacher) {
+        if (teacher == null) return;
+        pogrebnyakEntities.remove(teacher.getUuid());
+        teacher.remove(Entity.RemovalReason.DISCARDED);
     }
 
     private static void playBossArrival(World world, double x, double y, double z) {

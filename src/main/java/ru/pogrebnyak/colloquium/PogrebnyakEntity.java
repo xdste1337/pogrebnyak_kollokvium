@@ -10,6 +10,8 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 
 public class PogrebnyakEntity extends PathAwareEntity {
+    private static final int TEACHER_LIFETIME_TICKS = 60 * 20;
+    private static final int BOSS_LIFETIME_TICKS = 5 * 60 * 20;
     // Invulnerability is server-side; this tracked flag tells every client to render the boss form.
     private static final TrackedData<Boolean> BOSS_FIGHT =
             DataTracker.registerData(PogrebnyakEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
@@ -40,6 +42,14 @@ public class PogrebnyakEntity extends PathAwareEntity {
     @Override
     public void tick() {
         super.tick();
+        // A hard lifetime is a safety net for entities left behind by a server restart or bug.
+        if (getWorld() instanceof ServerWorld serverWorld) {
+            int lifetime = isBossFight() ? BOSS_LIFETIME_TICKS : TEACHER_LIFETIME_TICKS;
+            if (age >= lifetime) {
+                discard();
+                return;
+            }
+        }
         // Only the boss receives an aura; this is server-side but the flag is synced to clients too.
         if (!isBossFight() || !(getWorld() instanceof ServerWorld serverWorld)) return;
 

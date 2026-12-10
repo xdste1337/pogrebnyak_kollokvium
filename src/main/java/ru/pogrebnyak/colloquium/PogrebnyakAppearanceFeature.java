@@ -10,7 +10,8 @@ import net.minecraft.util.Identifier;
 
 /** Draws raised hair, glasses, cheekbones and garment details from a separate clean UV atlas. */
 public class PogrebnyakAppearanceFeature extends FeatureRenderer<PogrebnyakEntity, PogrebnyakModel> {
-    private static final Identifier TEXTURE = Identifier.of("pogrebnyak", "textures/entity/pogrebnyak_appearance.png");
+    private static final Identifier TEACHER_TEXTURE = Identifier.of("pogrebnyak", "textures/entity/pogrebnyak_appearance.png");
+    private static final Identifier BOSS_TEXTURE = Identifier.of("pogrebnyak", "textures/entity/pogrebnyak_boss_appearance.png");
 
     public PogrebnyakAppearanceFeature(FeatureRendererContext<PogrebnyakEntity, PogrebnyakModel> context) {
         super(context);
@@ -20,7 +21,8 @@ public class PogrebnyakAppearanceFeature extends FeatureRenderer<PogrebnyakEntit
     public void render(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light,
                        PogrebnyakEntity entity, float limbAngle, float limbDistance, float tickDelta,
                        float animationProgress, float headYaw, float headPitch) {
-        VertexConsumer vertices = vertexConsumers.getBuffer(RenderLayer.getEntityCutout(TEXTURE));
-        getContextModel().renderAppearance(matrices, vertices, light, 0, entity.isBossFight());
+        boolean boss = entity.isBossFight();
+        VertexConsumer vertices = vertexConsumers.getBuffer(RenderLayer.getEntityCutout(boss ? BOSS_TEXTURE : TEACHER_TEXTURE));
+        getContextModel().renderAppearance(matrices, vertices, light, 0, boss);
     }
 }
