@@ -9,10 +9,11 @@
 - `PogrebnyakModel.java` — кубическая геометрия персонажа, костюмные детали и слои модели.
 - `PogrebnyakRenderer.java` — выбор обычной или босс-текстуры и подключение визуальных слоёв.
 - `PogrebnyakMagicCircleFeature.java` — вращающийся полупрозрачный круг за головой во время пересдачи.
+- `PogrebnyakBossEyesFeature.java` — отдельный яркий слой фиолетовых глаз в босс-фазе.
 - `PogrebnyakClient.java` — клиентская регистрация модели и рендера.
 - `src/main/resources/data/pogrebnyak/questions/questions.json` — все вопросы, примерные ответы и ключевые группы.
-- `src/main/resources/assets/pogrebnyak/textures/entity/` — текстуры персонажей и круга, которые использует игра.
-- `skin/*.bbmodel` и `skin/*.png` — редактируемые проекты Blockbench и исходные текстуры, включая круг.
+- `src/main/resources/assets/pogrebnyak/textures/entity/` — текстуры персонажей, круга и светящихся глаз, которые использует игра.
+- `skin/*.bbmodel` и `skin/*.png` — редактируемые проекты Blockbench и исходные текстуры, включая круг и текстуру глаз.
 
 ## Как добавить или поправить вопрос
 

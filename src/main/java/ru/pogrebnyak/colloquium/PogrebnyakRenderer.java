@@ -11,6 +11,7 @@ public class PogrebnyakRenderer extends MobEntityRenderer<PogrebnyakEntity, Pogr
     public PogrebnyakRenderer(EntityRendererFactory.Context context) {
         super(context, new PogrebnyakModel(context.getPart(PogrebnyakModel.LAYER)), 0.45f);
         addFeature(new PogrebnyakMagicCircleFeature(this, context.getPart(PogrebnyakModel.MAGIC_CIRCLE_LAYER)));
+        addFeature(new PogrebnyakBossEyesFeature(this));
     }
 
     @Override
